@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Form phương tiện</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1 th:text="${vehicle.id == null ? 'Thêm phương tiện' : 'Cập nhật phương tiện'}"></h1>
+    <form th:action="@{/vehicles/save}" th:object="${vehicle}" method="post" enctype="multipart/form-data">
+        <input type="hidden" th:field="*{id}">
+        <input type="hidden" th:field="*{vehicleImage}">
+
+        <div class="form-group">
+            <label>Biển số xe</label>
+            <input type="text" th:field="*{licensePlate}">
+            <div class="error" th:errors="*{licensePlate}"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Tên tài xế</label>
+            <input type="text" th:field="*{driverName}">
+            <div class="error" th:errors="*{driverName}"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Năm sản xuất</label>
+            <input type="number" th:field="*{manufactureYear}">
+            <div class="error" th:errors="*{manufactureYear}"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Ngày đăng ký dịch vụ</label>
+            <input type="date" th:field="*{joinDate}">
+            <div class="error" th:errors="*{joinDate}"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Ảnh phương tiện</label>
+            <input type="file" name="imageFile" accept="image/*">
+            <div th:if="${vehicle.vehicleImage != null}">
+                <p>Ảnh hiện tại:</p>
+                <img class="thumb" th:src="@{'/uploads/' + ${vehicle.vehicleImage}}" alt="vehicle">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Loại dịch vụ</label>
+            <select th:field="*{category}">
+                <option value="">-- Chọn loại dịch vụ --</option>
+                <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option>
+            </select>
+            <div class="error" th:errors="*{category}"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Trạng thái</label>
+            <select th:field="*{isActive}">
+                <option th:value="true">Đang nhận cuốc</option>
+                <option th:value="false">Tạm nghỉ</option>
+            </select>
+        </div>
+
+        <button class="btn" type="submit">Lưu</button>
+        <a class="btn btn-secondary" th:href="@{/vehicles}">Quay lại</a>
+    </form>
+</div>
+</body>
+</html>

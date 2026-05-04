@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách phương tiện</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Danh sách phương tiện</h1>
+    <div class="nav">
+        <a th:href="@{/vehicles/new}">Thêm phương tiện</a>
+        <a th:href="@{/categories}">Quản lý loại dịch vụ</a>
+    </div>
+    <table>
+        <thead>
+        <tr><th>ID</th><th>Ảnh</th><th>Biển số</th><th>Tài xế</th><th>Năm SX</th><th>Ngày đăng ký</th><th>Loại dịch vụ</th><th>Trạng thái</th><th>Thao tác</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="v : ${vehiclePage.content}">
+            <td th:text="${v.id}"></td>
+            <td><img class="thumb" th:if="${v.vehicleImage != null}" th:src="@{'/uploads/' + ${v.vehicleImage}}" alt="vehicle"></td>
+            <td th:text="${v.licensePlate}"></td>
+            <td th:text="${v.driverName}"></td>
+            <td th:text="${v.manufactureYear}"></td>
+            <td th:text="${v.joinDate}"></td>
+            <td th:text="${v.category.name}"></td>
+            <td th:text="${v.isActive ? 'Đang nhận cuốc' : 'Tạm nghỉ'}"></td>
+            <td>
+                <a class="btn" th:href="@{/vehicles/edit/{id}(id=${v.id})}">Sửa</a>
+                <a class="btn btn-danger" th:href="@{/vehicles/delete/{id}(id=${v.id})}" onclick="return confirm('Bạn chắc chắn muốn xóa?')">Xóa</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <div class="pagination">
+        <a th:if="${vehiclePage.hasPrevious()}" th:href="@{/vehicles(page=${vehiclePage.number - 1})}">Trang trước</a>
+        <span th:each="i : ${#numbers.sequence(0, vehiclePage.totalPages - 1)}" th:if="${vehiclePage.totalPages > 0}">
+            <a th:if="${i != vehiclePage.number}" th:href="@{/vehicles(page=${i})}" th:text="${i + 1}"></a>
+            <span th:if="${i == vehiclePage.number}" class="active" th:text="${i + 1}"></span>
+        </span>
+        <a th:if="${vehiclePage.hasNext()}" th:href="@{/vehicles(page=${vehiclePage.number + 1})}">Trang sau</a>
+    </div>
+</div>
+</body>
+</html>
